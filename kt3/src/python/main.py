@@ -15,8 +15,18 @@ def _assigned_specification(batch, specifications):
     return None
 
 
+def _assert_measurements_belong_to_batch(batch, measurements):
+    for measurement in measurements:
+        if measurement.get("batch_id") != batch["id"]:
+            raise ValueError(
+                f"Измерение {measurement['id']}: batch_id={measurement.get('batch_id')} "
+                f"не соответствует партии {batch['id']}"
+            )
+
+
 def validate_measurements(batch, measurements, specifications):
     """Проверить измерения по назначенной партии спецификации, O(n+m)."""
+    _assert_measurements_belong_to_batch(batch, measurements)
     specification = _assigned_specification(batch, specifications)
     limits = {
         item["parameter_id"]: item
@@ -48,6 +58,7 @@ def validate_measurements(batch, measurements, specifications):
 
 def assess_batch_conflicts(batch, measurements, specifications):
     """Сопоставить измерения со всеми нормативами назначенной спецификации, O(n*m)."""
+    _assert_measurements_belong_to_batch(batch, measurements)
     specification = _assigned_specification(batch, specifications)
     limits = specification.get("limits", []) if specification else []
     conflicts = []
@@ -86,6 +97,7 @@ def assess_batch_conflicts(batch, measurements, specifications):
 
 def form_batch_protocol(batch, measurements, deviations, conflicts):
     """Сформировать электронный протокол партии с отклонениями и конфликтами."""
+    _assert_measurements_belong_to_batch(batch, measurements)
     return {
         "batch": batch,
         "measurements": measurements,

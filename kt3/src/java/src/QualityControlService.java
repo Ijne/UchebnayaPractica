@@ -17,6 +17,7 @@ public final class QualityControlService {
 
     public List<Deviation> validateMeasurements(
             Batch batch, List<Measurement> measurements, List<Specification> specifications) {
+        assertMeasurementsBelongToBatch(batch, measurements);
         Specification specification = assignedSpecification(batch, specifications);
         Map<String, SpecificationLimit> limits = new HashMap<>();
         if (specification != null) {
@@ -37,6 +38,7 @@ public final class QualityControlService {
 
     public List<SpecificationConflict> assessBatchConflicts(
             Batch batch, List<Measurement> measurements, List<Specification> specifications) {
+        assertMeasurementsBelongToBatch(batch, measurements);
         Specification specification = assignedSpecification(batch, specifications);
         List<SpecificationLimit> limits = specification == null
                 ? new ArrayList<>() : specification.getLimits();
@@ -68,6 +70,7 @@ public final class QualityControlService {
     public BatchProtocol formBatchProtocol(Batch batch, List<Measurement> measurements,
                                             List<Deviation> deviations,
                                             List<SpecificationConflict> conflicts) {
+        assertMeasurementsBelongToBatch(batch, measurements);
         return new BatchProtocol(batch, measurements, deviations, conflicts);
     }
 
@@ -97,6 +100,16 @@ public final class QualityControlService {
             }
         }
         return null;
+    }
+
+    private void assertMeasurementsBelongToBatch(Batch batch, List<Measurement> measurements) {
+        for (Measurement measurement : measurements) {
+            if (!batch.getId().equals(measurement.getBatchId())) {
+                throw new IllegalArgumentException("Измерение " + measurement.getId()
+                        + ": batch_id=" + measurement.getBatchId()
+                        + " не соответствует партии " + batch.getId());
+            }
+        }
     }
 
     private void assertUniqueMeasurementIds(List<Measurement> measurements) {
