@@ -11,6 +11,13 @@ def _assigned_specification(batch, specifications):
     specification_id = batch.get("specification_id")
     for specification in specifications:
         if specification["id"] == specification_id:
+            parameters = set()
+            for limit in specification.get("limits", []):
+                if limit["parameter_id"] in parameters:
+                    raise ValueError(
+                        f"Повторный parameter_id в спецификации: {limit['parameter_id']}"
+                    )
+                parameters.add(limit["parameter_id"])
             return specification
     return None
 
@@ -103,7 +110,7 @@ def form_batch_protocol(batch, measurements, deviations, conflicts):
         "measurements": measurements,
         "deviations": deviations,
         "conflicts": conflicts,
-        "status": "требует решения технолога" if deviations else "соответствует",
+        "status": "требует решения технолога" if deviations or conflicts else "соответствует",
     }
 
 

@@ -42,6 +42,7 @@ public final class QualityControlService {
         Specification specification = assignedSpecification(batch, specifications);
         List<SpecificationLimit> limits = specification == null
                 ? new ArrayList<>() : specification.getLimits();
+        assertUniqueLimitParameters(limits);
         List<SpecificationConflict> conflicts = new ArrayList<>();
         for (Measurement measurement : measurements) {
             boolean matched = false;
@@ -96,10 +97,21 @@ public final class QualityControlService {
     private Specification assignedSpecification(Batch batch, List<Specification> specifications) {
         for (Specification specification : specifications) {
             if (specification.getId().equals(batch.getSpecificationId())) {
+                assertUniqueLimitParameters(specification.getLimits());
                 return specification;
             }
         }
         return null;
+    }
+
+    private void assertUniqueLimitParameters(List<SpecificationLimit> limits) {
+        Set<String> parameters = new HashSet<>();
+        for (SpecificationLimit limit : limits) {
+            if (!parameters.add(limit.getParameterId())) {
+                throw new IllegalArgumentException("Повторный parameter_id в спецификации: "
+                        + limit.getParameterId());
+            }
+        }
     }
 
     private void assertMeasurementsBelongToBatch(Batch batch, List<Measurement> measurements) {
