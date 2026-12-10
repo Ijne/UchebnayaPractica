@@ -1,0 +1,13 @@
+10.12.2026, отдельная учебная БД kt4_test, PostgreSQL 18.0.
+До исправления: specification_conflict.distance numeric(14,4).
+
+UPDATE specification_limit SET minimum=-9999999999.9999,maximum=-9999999999.9999 WHERE id='L-1';
+UPDATE 1
+
+DbCli add B-EMPTY M-EXTREME moisture 9999999999.9999 U-1 2026-10-28T11:00:00+03:00
+"измерение добавлено"
+
+DbCli evaluate B-EMPTY
+Ошибка базы данных; SQLSTATE=22003
+
+После исправления: distance numeric(15,4). Повтор включён в T50, фактическое значение в results.json.

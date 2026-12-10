@@ -4,3 +4,7 @@
 __pycache__/
 *.pyc
 db.local.properties
+# Local copies of unchanged KT3 references are retained outside the KT4 submission.
+/review/
+/translation/
+/Отчет_ИКБО-10-24_ЧудаевИС_КТ3.docx

@@ -169,6 +169,14 @@ def small_distance(value='8.0001'):
     cli('evaluate','B-EMPTY')
     return same(query_json("SELECT distance FROM specification_conflict WHERE measurement_id='M-SMALL'"),[{'distance':0.0001}])
 
+def lower_and_storage_boundary():
+    near=small_distance('4.9999')
+    sql("UPDATE specification_limit SET minimum=-9999999999.9999,maximum=-9999999999.9999 WHERE id='L-1'")
+    cli('update','B-EMPTY','M-SMALL','9999999999.9999')
+    cli('evaluate','B-EMPTY')
+    extreme=same(query_json("SELECT distance FROM specification_conflict WHERE measurement_id='M-SMALL'"),[{'distance':19999999999.9998}])
+    return {'lower_boundary':near,'extreme_distance':extreme}
+
 created=False
 try:
     assert JAR.is_file(),f'JDBC JAR missing: {JAR}; run src/java/build.ps1'
@@ -234,7 +242,7 @@ try:
         case('T47','негативный','protocol отсутствующей партии','Отказ; состояние БД прежнее',lambda:failed_mutation(['protocol','NO-BATCH'],'не найдена'))
         case('T48','граничный','protocol B-EMPTY до проверки','контроль, пустые измерения и результаты',lambda:same(cli('protocol','B-EMPTY')['status'],'контроль'))
         case('T49','граничный','add B-EMPTY: 8.0001 на 0.0001 выше максимума','Один конфликт, distance в SQL 0.0001',lambda:small_distance())
-        case('T50','граничный','add B-EMPTY: 4.9999 на 0.0001 ниже минимума','Один конфликт, distance в SQL 0.0001',lambda:small_distance('4.9999'))
+        case('T50','граничный','4.9999 ниже минимума; затем противоположные пределы numeric(14,4)','distance=0.0001; затем 19999999999.9998 без переполнения',lower_and_storage_boundary)
         reset(); sql_oracle()
         checks=command(pg('psql',DB)+['-X','-v','ON_ERROR_STOP=1','-f',ROOT/'db/queries.sql'])
         (OUT/'sql_results.txt').write_text(checks.stdout,encoding='utf-8')

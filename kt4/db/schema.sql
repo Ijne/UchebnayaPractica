@@ -66,7 +66,8 @@ CREATE TABLE deviation (
 CREATE TABLE specification_conflict (
  measurement_id varchar(64) PRIMARY KEY REFERENCES measurement(id) ON DELETE CASCADE,
  limit_id varchar(64) REFERENCES specification_limit(id) ON DELETE RESTRICT,
- distance numeric(14,4),
+ -- A distance between two numeric(14,4) values may need 11 integer digits.
+ distance numeric(15,4),
  CHECK ((limit_id IS NULL AND distance IS NULL) OR
         (limit_id IS NOT NULL AND distance IS NOT NULL AND distance > 0 AND distance < 'Infinity'::numeric))
 );
