@@ -4,8 +4,8 @@
   "clean_archive_test_run": "2026-12-10T18:01:01.355497+03:00",
   "clean_archive_result": "50/50 PASS",
   "build": "javac --release 11 -Xlint:all -Werror; build.ps1 -Clean PASS",
-  "report_pages": 53,
-  "report_sha256": "d50947f2e135218bb4307135581f2751f48a5da657aad4d4798ea2557aaac636",
+  "report_pages": 54,
+  "report_sha256": "2d59a3a64a459f55e511c8f2d91a233dc5ef57b8e522738f2ef1017dc1ea2608",
   "report_render": "Microsoft Word PDF export; all page contents visually reviewed",
   "ooxml_preservation": [
     "[Content_Types].xml",
@@ -19,5 +19,14 @@
     "measurement completeness beyond empty batch not specified",
     "old Git dates retained; no history rewrite",
     "first JDBC download requires network; tests require CREATEDB"
-  ]
+  ],
+  "requirements_audit": {
+    "date": "2026-12-10",
+    "reference": "provided KT4 memo, pages 1-7",
+    "checklist": "tests/requirements_checklist.md",
+    "mandatory_items": "no unmet mandatory item found after correction",
+    "correction": "text references added for tables 6, 7, 9, 11 and figure 3",
+    "test_evidence": "previous real 50/50 and clean archive 50/50; all Java, Python and SQL files byte-identical to tested delivery",
+    "format_check": "12 table references and 8 figure references verified"
+  }
 }
