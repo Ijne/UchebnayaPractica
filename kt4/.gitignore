@@ -1,0 +1,6 @@
+/src/java/out/
+/src/java/lib/
+*.class
+__pycache__/
+*.pyc
+db.local.properties
