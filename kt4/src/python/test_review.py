@@ -22,7 +22,8 @@ class ReviewTest(unittest.TestCase):
         batch = {"id": "B-1"}
         self.assertEqual(form_batch_protocol(batch, [], [], [{"limit_id": "L-DUP"}])[
             "status"], "требует решения технолога")
-        self.assertEqual(form_batch_protocol(batch, [], [], [])["status"], "соответствует")
+        # КТ4: отсутствие измерений не подтверждает качество партии.
+        self.assertEqual(form_batch_protocol(batch, [], [], [])["status"], "недостаточно данных")
 
     def test_foreign_measurement_is_rejected_by_each_operation(self):
         batch = {"id": "B-1", "specification_id": "SP-1"}

@@ -1,0 +1,1885 @@
+{
+  "metadata": {
+    "time": "2026-12-10T17:37:18.158637+03:00",
+    "database": "kt4_test_4f0509b46d1a",
+    "jdk": "openjdk version \"11.0.30\" 2026-01-20 LTS\nOpenJDK Runtime Environment Microsoft-13096984 (build 11.0.30+7-LTS)\nOpenJDK 64-Bit Server VM Microsoft-13096984 (build 11.0.30+7-LTS, mixed mode, sharing)",
+    "postgresql": "PostgreSQL 18.0 on x86_64-windows, compiled by msvc-19.44.35217, 64-bit",
+    "jdbc_sha256": "9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881",
+    "source_sha256": {
+      "src\\java\\src\\AlgorithmEdgeTest.java": "527b70f61b3967b9c4ffe8de2d253c1a5384db01fd39b979720e656ea602fb0f",
+      "src\\java\\src\\App.java": "c1ccb056b70112405ccf754be65fd07ae36a64a4edec2c1f8ef7b0dbe63f7ebf",
+      "src\\java\\src\\AppTest.java": "9be80c327dda2a7fbe10a5ec1ec7cf252a558270111eb44345685fee661f8441",
+      "src\\java\\src\\Batch.java": "a4c6d687526dc310464e5c1987461976d54519a4898957262b1eccef6b4d50f4",
+      "src\\java\\src\\BatchProtocol.java": "76e319bfd02203106b347a6bfdc63febf97b9fe17cf1655730865cbc69f87474",
+      "src\\java\\src\\DbCli.java": "151aa025ead05923a3a3a2e3dc6c68cacb54f8528b5503cb8641cf495351d985",
+      "src\\java\\src\\DbConfig.java": "9c118e6e03a815e66db0f4f9cd7ad81cdac9f0ff022209e6b8aac712da94de3b",
+      "src\\java\\src\\DbQualityService.java": "98826d60c32f05a32579eb9c5d1122958c15210cb1712c432fcbe69de93cf066",
+      "src\\java\\src\\Deviation.java": "00f544be355f26c5cb48c5e5cd1d734b641f2baeb6778b0b90acab64dcd23b02",
+      "src\\java\\src\\Employee.java": "44a6428a121f6ce84ab6dc4486a376021593352b4fd2c8f6e29a68e72391b4bd",
+      "src\\java\\src\\InputData.java": "dcdcee8f5b227dd0157194efb66b98e0fcda70d62854e9d0b1b264771c2f80cb",
+      "src\\java\\src\\JdbcQualityRepository.java": "8afe32602bb58646f1d1970a5bae7efefc48fd4f039a230461e2a4c62aa08684",
+      "src\\java\\src\\Measurement.java": "17320bacae75af843fa462012e8356ef2846c2ed7ce6c51a507b581861d39200",
+      "src\\java\\src\\Parameter.java": "3f6280102d14082283d2699c6c9d30a2a1672e3db2cbe0cd053dbf9794f8183d",
+      "src\\java\\src\\QualityControlService.java": "60ac260c90bfdf0c4b196970fc6738c3972dc6342497e36a5b2e79b756b119cc",
+      "src\\java\\src\\QualityIssue.java": "193837b14d4df7de87afc58672f63870511c7cbb022d587cdb5f22b9b3fc7f1c",
+      "src\\java\\src\\RangeValidationRule.java": "8921771aae7fb94e1a6bdb0a34e982eb428345059c82cdc3fc79ec7d0aed6561",
+      "src\\java\\src\\RawMaterialLot.java": "ba8447c443da4a3b3472cef8ea352f0cfbdda910c9224560b6015367613d7ead",
+      "src\\java\\src\\ReviewTest.java": "0fb1fce2cb99a3b0e3778ec13ac5924937fa8b58157b1e4dc8f6da084e49ff62",
+      "src\\java\\src\\SimpleJson.java": "10de9df1e0ecd685e84dc8059d783959963dc7968129d5fc45e48f13c07cdc42",
+      "src\\java\\src\\Specification.java": "995a1dda51ae4e7e7ce89632e8c8b8e9951217ba613109424eaaeeafd8849c6f",
+      "src\\java\\src\\SpecificationConflict.java": "29fce6201a4680e8f2974ad18d3ba468671a752712e95828924f5ff1217c2167",
+      "src\\java\\src\\SpecificationLimit.java": "2f8cf49eeb2c8f6d348d3570cefa3aebb64fb51b86bb44cd08a747157f4708cb",
+      "src\\java\\src\\SpecificationPresenceRule.java": "8d3abb9f51e6c464ab34a54fa1cab5933e604b8e685851593b1eaa175e3731f7",
+      "src\\java\\src\\ValidationRule.java": "e5872a3845c1b4059c8fb495807bb0f7e6bcd08e1722268f1c9ce32f60f49702"
+    },
+    "passed": 42,
+    "total": 44
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "kind": "модульный",
+      "initial": "чистая сборка / файлы КТ3",
+      "action": "AppTest и ReviewTest",
+      "expected": "Оба прежних набора PASS",
+      "actual": [
+        "Все проверки Java пройдены",
+        "ReviewTest: все проверки пройдены"
+      ],
+      "result": "PASS",
+      "trace": []
+    },
+    {
+      "id": "T02",
+      "kind": "регрессионный",
+      "initial": "чистая сборка / файлы КТ3",
+      "action": "AlgorithmEdgeTest empty",
+      "expected": "PASS",
+      "actual": "PASS empty",
+      "result": "PASS",
+      "trace": []
+    },
+    {
+      "id": "T03",
+      "kind": "регрессионный",
+      "initial": "чистая сборка / файлы КТ3",
+      "action": "AlgorithmEdgeTest nan-measurement",
+      "expected": "PASS",
+      "actual": "PASS nan-measurement",
+      "result": "PASS",
+      "trace": []
+    },
+    {
+      "id": "T04",
+      "kind": "регрессионный",
+      "initial": "чистая сборка / файлы КТ3",
+      "action": "AlgorithmEdgeTest nan-limit",
+      "expected": "PASS",
+      "actual": "PASS nan-limit",
+      "result": "PASS",
+      "trace": []
+    },
+    {
+      "id": "T05",
+      "kind": "регрессионный",
+      "initial": "чистая сборка / файлы КТ3",
+      "action": "AlgorithmEdgeTest duplicate-conflicts",
+      "expected": "PASS",
+      "actual": "PASS duplicate-conflicts",
+      "result": "PASS",
+      "trace": []
+    },
+    {
+      "id": "T06",
+      "kind": "регрессионный",
+      "initial": "чистая сборка / файлы КТ3",
+      "action": "Python unittest discover и test_main.py",
+      "expected": "Все тесты проходят",
+      "actual": "test_duplicate (test_kt4.EdgeTests.test_duplicate) ... ok\ntest_empty (test_kt4.EdgeTests.test_empty) ... ok\ntest_nan_limit (test_kt4.EdgeTests.test_nan_limit) ... ok\ntest_nan_measurement (test_kt4.EdgeTests.test_nan_measurement) ... ok\ntest_duplicate_limit_parameters_are_rejected (test_review.ReviewTest.test_duplicate_limit_parameters_are_rejected) ... ok\ntest_foreign_measurement_is_rejected_by_each_operation (test_review.ReviewTest.test_foreign_measurement_is_rejected_by_each_operation) ... ok\ntest_protocol_status_accounts_for_conflicts (test_review.ReviewTest.test_protocol_status_accounts_for_conflicts) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\nВсе проверки Python пройдены\n",
+      "result": "PASS",
+      "trace": []
+    },
+    {
+      "id": "T07",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "Сравнить пример КТ3 в Python, Java, JDBC",
+      "expected": "Равные JSON; отклонение M-2 и distance=6",
+      "actual": {
+        "JSON_Java_Python": "equal",
+        "JDBC_findings": "equal",
+        "conflicts": [
+          {
+            "batch_id": "B-2026-001",
+            "measurement_id": "M-2",
+            "specification_id": "SP-2026.1",
+            "limit_id": "L-2",
+            "distance": 6.0
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "kind": "позитивный",
+      "initial": "seed.sql",
+      "action": "validate и conflicts B-2026-001",
+      "expected": "1 отклонение и 1 конфликт M-2",
+      "actual": {
+        "deviations": [
+          {
+            "batch_id": "B-2026-001",
+            "measurement_id": "M-2",
+            "reason": "значение вне допуска",
+            "severity": "warning"
+          }
+        ],
+        "conflicts": [
+          {
+            "batch_id": "B-2026-001",
+            "measurement_id": "M-2",
+            "specification_id": "SP-2026.1",
+            "limit_id": "L-2",
+            "distance": 6.0
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "validate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "[\n  {\n    \"batch_id\": \"B-2026-001\",\n    \"measurement_id\": \"M-2\",\n    \"reason\": \"значение вне допуска\",\n    \"severity\": \"warning\"\n  }\n]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "conflicts",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "[\n  {\n    \"batch_id\": \"B-2026-001\",\n    \"measurement_id\": \"M-2\",\n    \"specification_id\": \"SP-2026.1\",\n    \"limit_id\": \"L-2\",\n    \"distance\": 6.0\n  }\n]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "kind": "граничный",
+      "initial": "seed.sql",
+      "action": "validate и conflicts B-GOOD: 5 и 85 точно на границах",
+      "expected": "0 отклонений, 0 конфликтов",
+      "actual": {
+        "deviations": [],
+        "conflicts": []
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "validate",
+            "B-GOOD"
+          ],
+          "exit": 0,
+          "stdout": "[]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "conflicts",
+            "B-GOOD"
+          ],
+          "exit": 0,
+          "stdout": "[]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "validate и conflicts B-MISSING: density без норматива",
+      "expected": "critical; limit_id и distance NULL",
+      "actual": {
+        "deviations": [
+          {
+            "batch_id": "B-MISSING",
+            "measurement_id": "M-NONE",
+            "reason": "норматив не задан",
+            "severity": "critical"
+          }
+        ],
+        "conflicts": [
+          {
+            "batch_id": "B-MISSING",
+            "measurement_id": "M-NONE",
+            "specification_id": "SP-2026.1",
+            "limit_id": null,
+            "distance": null
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "validate",
+            "B-MISSING"
+          ],
+          "exit": 0,
+          "stdout": "[\n  {\n    \"batch_id\": \"B-MISSING\",\n    \"measurement_id\": \"M-NONE\",\n    \"reason\": \"норматив не задан\",\n    \"severity\": \"critical\"\n  }\n]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "conflicts",
+            "B-MISSING"
+          ],
+          "exit": 0,
+          "stdout": "[\n  {\n    \"batch_id\": \"B-MISSING\",\n    \"measurement_id\": \"M-NONE\",\n    \"specification_id\": \"SP-2026.1\",\n    \"limit_id\": null,\n    \"distance\": null\n  }\n]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "kind": "граничный",
+      "initial": "seed.sql",
+      "action": "validate и conflicts B-EMPTY",
+      "expected": "Пустые списки",
+      "actual": {
+        "deviations": [],
+        "conflicts": []
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "validate",
+            "B-EMPTY"
+          ],
+          "exit": 0,
+          "stdout": "[]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "conflicts",
+            "B-EMPTY"
+          ],
+          "exit": 0,
+          "stdout": "[]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "kind": "позитивный",
+      "initial": "seed.sql",
+      "action": "validate и conflicts B-OLD: 7.8, старая версия с max=7",
+      "expected": "1 отклонение, 1 конфликт distance≈0.8",
+      "actual": {
+        "deviations": [
+          {
+            "batch_id": "B-OLD",
+            "measurement_id": "M-OLD",
+            "reason": "значение вне допуска",
+            "severity": "warning"
+          }
+        ],
+        "conflicts": [
+          {
+            "batch_id": "B-OLD",
+            "measurement_id": "M-OLD",
+            "specification_id": "SP-2025.4",
+            "limit_id": "L-OLD-1",
+            "distance": 0.7999999999999998
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "validate",
+            "B-OLD"
+          ],
+          "exit": 0,
+          "stdout": "[\n  {\n    \"batch_id\": \"B-OLD\",\n    \"measurement_id\": \"M-OLD\",\n    \"reason\": \"значение вне допуска\",\n    \"severity\": \"warning\"\n  }\n]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "conflicts",
+            "B-OLD"
+          ],
+          "exit": 0,
+          "stdout": "[\n  {\n    \"batch_id\": \"B-OLD\",\n    \"measurement_id\": \"M-OLD\",\n    \"specification_id\": \"SP-2025.4\",\n    \"limit_id\": \"L-OLD-1\",\n    \"distance\": 0.7999999999999998\n  }\n]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "kind": "позитивный",
+      "initial": "seed.sql",
+      "action": "evaluate B-2026-001",
+      "expected": "SQL: требует решения технолога, 1/1",
+      "actual": [
+        {
+          "id": "B-2026-001",
+          "status": "требует решения технолога",
+          "deviations": 1,
+          "conflicts": 1
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "kind": "граничный",
+      "initial": "seed.sql",
+      "action": "evaluate B-GOOD",
+      "expected": "SQL: соответствует, 0/0",
+      "actual": [
+        {
+          "id": "B-GOOD",
+          "status": "соответствует",
+          "deviations": 0,
+          "conflicts": 0
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-GOOD"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-GOOD\",\n    \"code\": \"СХП-002\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"соответствует\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-MAX\",\n      \"batch_id\": \"B-GOOD\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 85.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    },\n    {\n      \"id\": \"M-MIN\",\n      \"batch_id\": \"B-GOOD\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 5.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    }\n  ],\n  \"deviations\": [],\n  \"conflicts\": [],\n  \"status\": \"соответствует\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-GOOD') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-GOOD\",\"status\":\"соответствует\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "kind": "граничный",
+      "initial": "seed.sql",
+      "action": "evaluate B-EMPTY",
+      "expected": "SQL: недостаточно данных, 0/0",
+      "actual": [
+        {
+          "id": "B-EMPTY",
+          "status": "недостаточно данных",
+          "deviations": 0,
+          "conflicts": 0
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-EMPTY"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-EMPTY\",\n    \"code\": \"СХП-003\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"недостаточно данных\"\n  },\n  \"measurements\": [],\n  \"deviations\": [],\n  \"conflicts\": [],\n  \"status\": \"недостаточно данных\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-EMPTY') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-EMPTY\",\"status\":\"недостаточно данных\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "evaluate B-MISSING",
+      "expected": "SQL: требует решения технолога, 1/1",
+      "actual": [
+        {
+          "id": "B-MISSING",
+          "status": "требует решения технолога",
+          "deviations": 1,
+          "conflicts": 1
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-MISSING"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-MISSING\",\n    \"code\": \"СХП-004\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-NONE\",\n      \"batch_id\": \"B-MISSING\",\n      \"parameter_id\": \"density\",\n      \"value\": 0.5,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-MISSING\",\n      \"measurement_id\": \"M-NONE\",\n      \"reason\": \"норматив не задан\",\n      \"severity\": \"critical\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-MISSING\",\n      \"measurement_id\": \"M-NONE\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": null,\n      \"distance\": null\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-MISSING') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-MISSING\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "evaluate, новая JVM: protocol",
+      "expected": "JSON и SQL сохраняются после перезапуска",
+      "actual": {
+        "new_JVM_protocol": {
+          "batch": {
+            "id": "B-2026-001",
+            "code": "СХП-001",
+            "date": "2026-10-28",
+            "raw_material_lot_id": "P-42",
+            "specification_id": "SP-2026.1",
+            "status": "требует решения технолога"
+          },
+          "measurements": [
+            {
+              "id": "M-1",
+              "batch_id": "B-2026-001",
+              "parameter_id": "moisture",
+              "value": 7.8,
+              "operator_id": "U-1",
+              "measured_at": "2026-10-28T07:15Z"
+            },
+            {
+              "id": "M-2",
+              "batch_id": "B-2026-001",
+              "parameter_id": "temperature",
+              "value": 91.0,
+              "operator_id": "U-1",
+              "measured_at": "2026-10-28T07:20Z"
+            }
+          ],
+          "deviations": [
+            {
+              "batch_id": "B-2026-001",
+              "measurement_id": "M-2",
+              "reason": "значение вне допуска",
+              "severity": "warning"
+            }
+          ],
+          "conflicts": [
+            {
+              "batch_id": "B-2026-001",
+              "measurement_id": "M-2",
+              "specification_id": "SP-2026.1",
+              "limit_id": "L-2",
+              "distance": 6.0
+            }
+          ],
+          "status": "требует решения технолога"
+        },
+        "SQL": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "protocol",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "evaluate два раза",
+      "expected": "Результаты не дублируются",
+      "actual": [
+        {
+          "batch": {
+            "id": "B-2026-001",
+            "code": "СХП-001",
+            "date": "2026-10-28",
+            "raw_material_lot_id": "P-42",
+            "specification_id": "SP-2026.1",
+            "status": "требует решения технолога"
+          },
+          "measurements": [
+            {
+              "id": "M-1",
+              "batch_id": "B-2026-001",
+              "parameter_id": "moisture",
+              "value": 7.8,
+              "operator_id": "U-1",
+              "measured_at": "2026-10-28T07:15Z"
+            },
+            {
+              "id": "M-2",
+              "batch_id": "B-2026-001",
+              "parameter_id": "temperature",
+              "value": 91.0,
+              "operator_id": "U-1",
+              "measured_at": "2026-10-28T07:20Z"
+            }
+          ],
+          "deviations": [
+            {
+              "batch_id": "B-2026-001",
+              "measurement_id": "M-2",
+              "reason": "значение вне допуска",
+              "severity": "warning"
+            }
+          ],
+          "conflicts": [
+            {
+              "batch_id": "B-2026-001",
+              "measurement_id": "M-2",
+              "specification_id": "SP-2026.1",
+              "limit_id": "L-2",
+              "distance": 6.0
+            }
+          ],
+          "status": "требует решения технолога"
+        },
+        [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "Сравнить результаты всех партий независимым SQL",
+      "expected": "3 совпадающие пары отклонений и конфликтов",
+      "actual": [
+        {
+          "id": "M-2",
+          "reason": "значение вне допуска",
+          "limit_id": "L-2",
+          "distance": 6.0
+        },
+        {
+          "id": "M-NONE",
+          "reason": "норматив не задан",
+          "limit_id": null,
+          "distance": null
+        },
+        {
+          "id": "M-OLD",
+          "reason": "значение вне допуска",
+          "limit_id": "L-OLD-1",
+          "distance": 0.8
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-GOOD"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-GOOD\",\n    \"code\": \"СХП-002\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"соответствует\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-MAX\",\n      \"batch_id\": \"B-GOOD\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 85.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    },\n    {\n      \"id\": \"M-MIN\",\n      \"batch_id\": \"B-GOOD\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 5.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    }\n  ],\n  \"deviations\": [],\n  \"conflicts\": [],\n  \"status\": \"соответствует\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-EMPTY"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-EMPTY\",\n    \"code\": \"СХП-003\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"недостаточно данных\"\n  },\n  \"measurements\": [],\n  \"deviations\": [],\n  \"conflicts\": [],\n  \"status\": \"недостаточно данных\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-MISSING"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-MISSING\",\n    \"code\": \"СХП-004\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-NONE\",\n      \"batch_id\": \"B-MISSING\",\n      \"parameter_id\": \"density\",\n      \"value\": 0.5,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-MISSING\",\n      \"measurement_id\": \"M-NONE\",\n      \"reason\": \"норматив не задан\",\n      \"severity\": \"critical\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-MISSING\",\n      \"measurement_id\": \"M-NONE\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": null,\n      \"distance\": null\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-OLD"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-OLD\",\n    \"code\": \"СХП-005\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2025.4\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-OLD\",\n      \"batch_id\": \"B-OLD\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-OLD\",\n      \"measurement_id\": \"M-OLD\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-OLD\",\n      \"measurement_id\": \"M-OLD\",\n      \"specification_id\": \"SP-2025.4\",\n      \"limit_id\": \"L-OLD-1\",\n      \"distance\": 0.8\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT m.id,CASE WHEN l.id IS NULL THEN 'норматив не задан' ELSE 'значение вне допуска' END AS reason,l.id AS limit_id,CASE WHEN l.id IS NULL THEN NULL ELSE least(abs(m.value-l.minimum),abs(m.value-l.maximum)) END AS distance FROM measurement m JOIN batch b ON b.id=m.batch_id LEFT JOIN specification_limit l ON l.specification_id=b.specification_id AND l.parameter_id=m.parameter_id WHERE l.id IS NULL OR m.value<l.minimum OR m.value>l.maximum ORDER BY m.id) t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"M-2\",\"reason\":\"значение вне допуска\",\"limit_id\":\"L-2\",\"distance\":6.0000}, \n {\"id\":\"M-NONE\",\"reason\":\"норматив не задан\",\"limit_id\":null,\"distance\":null}, \n {\"id\":\"M-OLD\",\"reason\":\"значение вне допуска\",\"limit_id\":\"L-OLD-1\",\"distance\":0.8000}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT c.measurement_id AS id,d.reason,c.limit_id,c.distance FROM specification_conflict c JOIN deviation d ON d.measurement_id=c.measurement_id ORDER BY c.measurement_id) t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"M-2\",\"reason\":\"значение вне допуска\",\"limit_id\":\"L-2\",\"distance\":6.0000}, \n {\"id\":\"M-NONE\",\"reason\":\"норматив не задан\",\"limit_id\":null,\"distance\":null}, \n {\"id\":\"M-OLD\",\"reason\":\"значение вне допуска\",\"limit_id\":\"L-OLD-1\",\"distance\":0.8000}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "kind": "позитивный",
+      "initial": "seed.sql",
+      "action": "add B-2026-001 M-NEW moisture 6 U-1 2026-10-28T11:00:00+03:00",
+      "expected": "Измерение сохранено; прежние результаты сброшены",
+      "actual": {
+        "measurement": [
+          {
+            "id": "M-NEW",
+            "value": 6.0
+          }
+        ],
+        "batch": [
+          {
+            "id": "B-2026-001",
+            "status": "контроль",
+            "deviations": 0,
+            "conflicts": 0
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-NEW",
+            "moisture",
+            "6",
+            "U-1",
+            "2026-10-28T11:00:00+03:00"
+          ],
+          "exit": 0,
+          "stdout": "\"измерение добавлено\"",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT id,value FROM measurement WHERE id='M-NEW') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"M-NEW\",\"value\":6.0000}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"контроль\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"контроль\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "kind": "позитивный",
+      "initial": "seed.sql",
+      "action": "update M-2=85, evaluate, delete M-2",
+      "expected": "Положительная переоценка, затем удаление без висячих ссылок",
+      "actual": {
+        "updated": [
+          {
+            "id": "B-2026-001",
+            "status": "соответствует",
+            "deviations": 0,
+            "conflicts": 0
+          }
+        ],
+        "after_delete": [
+          {
+            "id": "B-2026-001",
+            "status": "контроль",
+            "deviations": 0,
+            "conflicts": 0
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "update",
+            "B-2026-001",
+            "M-2",
+            "85"
+          ],
+          "exit": 0,
+          "stdout": "\"измерение изменено\"",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"соответствует\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 85.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [],\n  \"conflicts\": [],\n  \"status\": \"соответствует\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"соответствует\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "delete",
+            "B-2026-001",
+            "M-2"
+          ],
+          "exit": 0,
+          "stdout": "\"измерение удалено\"",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT count(*) FROM measurement WHERE id='M-2'",
+          "exit": 0,
+          "stdout": "0",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"контроль\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Повторный PK: add B-2026-001 M-1 moisture 6 U-1 2026-10-28T11:00:00+03:00",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка базы данных; SQLSTATE=23505",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-1",
+            "moisture",
+            "6",
+            "U-1",
+            "2026-10-28T11:00:00+03:00"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Ошибка базы данных; SQLSTATE=23505"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Несуществующий параметр: add B-2026-001 M-X unknown 6 U-1 2026-10-28T11:00:00+03:00",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка базы данных; SQLSTATE=23503",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-X",
+            "unknown",
+            "6",
+            "U-1",
+            "2026-10-28T11:00:00+03:00"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Ошибка базы данных; SQLSTATE=23503"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Несуществующий сотрудник: add B-2026-001 M-X moisture 6 unknown 2026-10-28T11:00:00+03:00",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка базы данных; SQLSTATE=23503",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-X",
+            "moisture",
+            "6",
+            "unknown",
+            "2026-10-28T11:00:00+03:00"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Ошибка базы данных; SQLSTATE=23503"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Повторный естественный ключ: add B-2026-001 M-X moisture 6 U-1 2026-10-28T10:15:00+03:00",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка базы данных; SQLSTATE=23505",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-X",
+            "moisture",
+            "6",
+            "U-1",
+            "2026-10-28T10:15:00+03:00"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Ошибка базы данных; SQLSTATE=23505"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Чужая партия для измерения: update B-GOOD M-2 85",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка входных данных: Измерение партии не найдено: M-2",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "update",
+            "B-GOOD",
+            "M-2",
+            "85"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Измерение партии не найдено: M-2"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Удаление отсутствующего измерения: delete B-2026-001 M-NOT-EXIST",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка входных данных: Измерение партии не найдено: M-NOT-EXIST",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "delete",
+            "B-2026-001",
+            "M-NOT-EXIST"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Измерение партии не найдено: M-NOT-EXIST"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Отсутствующая партия: evaluate NOT-EXIST",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка входных данных: Партия не найдена: NOT-EXIST",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "NOT-EXIST"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Партия не найдена: NOT-EXIST"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Лишняя точность без округления: add B-2026-001 M-X moisture 6.12345 U-1 2026-10-28T11:00:00+03:00",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка входных данных: Rounding necessary",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-X",
+            "moisture",
+            "6.12345",
+            "U-1",
+            "2026-10-28T11:00:00+03:00"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Rounding necessary"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Неконечное число: add B-2026-001 M-X moisture NaN U-1 2026-10-28T11:00:00+03:00",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка входных данных: Character N is neither a decimal digit number, decimal point, nor \"e\" notation exponential mark.",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-X",
+            "moisture",
+            "NaN",
+            "U-1",
+            "2026-10-28T11:00:00+03:00"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Character N is neither a decimal digit number, decimal point, nor \"e\" notation exponential mark."
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T31",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "Неверное время: add B-2026-001 M-X moisture 6 U-1 bad-time",
+      "expected": "Отказ; SQL-состояние прежнее",
+      "actual": {
+        "error": "Ошибка входных данных: Text 'bad-time' could not be parsed at index 0",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "add",
+            "B-2026-001",
+            "M-X",
+            "moisture",
+            "6",
+            "U-1",
+            "bad-time"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Text 'bad-time' could not be parsed at index 0"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "protocol ID с SQL-инъекцией",
+      "expected": "Отказ, batch существует",
+      "actual": {
+        "error": "Ошибка входных данных: Партия не найдена: B-2026-001'; DROP TABLE batch; --",
+        "unchanged": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "protocol",
+            "B-2026-001'; DROP TABLE batch; --"
+          ],
+          "exit": 2,
+          "stdout": "",
+          "stderr": "Ошибка входных данных: Партия не найдена: B-2026-001'; DROP TABLE batch; --"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "UNIQUE норматива: INSERT INTO specification_limit VALUES ('L-DUP','SP-2026.1','moisture',1,2)",
+      "expected": "SQLSTATE 23505",
+      "actual": "23505",
+      "result": "PASS",
+      "trace": [
+        {
+          "sql": "INSERT INTO specification_limit VALUES ('L-DUP','SP-2026.1','moisture',1,2)",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23505: duplicate key value violates unique constraint \"specification_limit_specification_id_parameter_id_key\"\nDETAIL:  Key (specification_id, parameter_id)=(SP-2026.1, moisture) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  specification_limit\nCONSTRAINT NAME:  specification_limit_specification_id_parameter_id_key\nLOCATION:  _bt_check_unique, nbtinsert.c:673"
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "CHECK minimum <= maximum: INSERT INTO specification_limit VALUES ('L-BAD','SP-2026.1','density',8,5)",
+      "expected": "SQLSTATE 23514",
+      "actual": "23514",
+      "result": "PASS",
+      "trace": [
+        {
+          "sql": "INSERT INTO specification_limit VALUES ('L-BAD','SP-2026.1','density',8,5)",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23514: new row for relation \"specification_limit\" violates check constraint \"specification_limit_check\"\nDETAIL:  Failing row contains (L-BAD, SP-2026.1, density, 8.0000, 5.0000).\nSCHEMA NAME:  public\nTABLE NAME:  specification_limit\nCONSTRAINT NAME:  specification_limit_check\nLOCATION:  ExecConstraints, execMain.c:2067"
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "NOT NULL: UPDATE measurement SET value=NULL WHERE id='M-1'",
+      "expected": "SQLSTATE 23502",
+      "actual": "23502",
+      "result": "PASS",
+      "trace": [
+        {
+          "sql": "UPDATE measurement SET value=NULL WHERE id='M-1'",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23502: null value in column \"value\" of relation \"measurement\" violates not-null constraint\nDETAIL:  Failing row contains (M-1, B-2026-001, moisture, null, U-1, 2026-10-28 10:15:00+03).\nSCHEMA NAME:  public\nTABLE NAME:  measurement\nCOLUMN NAME:  value\nLOCATION:  ReportNotNullViolationError, execMain.c:2205"
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "CHECK NaN: UPDATE measurement SET value='NaN' WHERE id='M-1'",
+      "expected": "SQLSTATE 23514",
+      "actual": "23514",
+      "result": "PASS",
+      "trace": [
+        {
+          "sql": "UPDATE measurement SET value='NaN' WHERE id='M-1'",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23514: new row for relation \"measurement\" violates check constraint \"measurement_value_check\"\nDETAIL:  Failing row contains (M-1, B-2026-001, moisture, NaN, U-1, 2026-10-28 10:15:00+03).\nSCHEMA NAME:  public\nTABLE NAME:  measurement\nCONSTRAINT NAME:  measurement_value_check\nLOCATION:  ExecConstraints, execMain.c:2067"
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "RESTRICT спецификации: DELETE FROM specification WHERE id='SP-2026.1'",
+      "expected": "SQLSTATE 23503",
+      "actual": "(3, 'psql:<stdin>:1: ERROR:  23001: update or delete on table \"specification\" violates RESTRICT setting of foreign key constraint \"specification_limit_specification_id_fkey\" on table \"specification_limit\"\\nDETAIL:  Key (id)=(SP-2026.1) is referenced from table \"specification_limit\".\\nSCHEMA NAME:  public\\nTABLE NAME:  specification_limit\\nCONSTRAINT NAME:  specification_limit_specification_id_fkey\\nLOCATION:  ri_ReportViolation, ri_triggers.c:2797\\n')",
+      "result": "FAIL",
+      "trace": [
+        {
+          "sql": "DELETE FROM specification WHERE id='SP-2026.1'",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23001: update or delete on table \"specification\" violates RESTRICT setting of foreign key constraint \"specification_limit_specification_id_fkey\" on table \"specification_limit\"\nDETAIL:  Key (id)=(SP-2026.1) is referenced from table \"specification_limit\".\nSCHEMA NAME:  public\nTABLE NAME:  specification_limit\nCONSTRAINT NAME:  specification_limit_specification_id_fkey\nLOCATION:  ri_ReportViolation, ri_triggers.c:2797"
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "RESTRICT партии: DELETE FROM batch WHERE id='B-2026-001'",
+      "expected": "SQLSTATE 23503",
+      "actual": "(3, 'psql:<stdin>:1: ERROR:  23001: update or delete on table \"batch\" violates RESTRICT setting of foreign key constraint \"measurement_batch_id_fkey\" on table \"measurement\"\\nDETAIL:  Key (id)=(B-2026-001) is referenced from table \"measurement\".\\nSCHEMA NAME:  public\\nTABLE NAME:  measurement\\nCONSTRAINT NAME:  measurement_batch_id_fkey\\nLOCATION:  ri_ReportViolation, ri_triggers.c:2797\\n')",
+      "result": "FAIL",
+      "trace": [
+        {
+          "sql": "DELETE FROM batch WHERE id='B-2026-001'",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23001: update or delete on table \"batch\" violates RESTRICT setting of foreign key constraint \"measurement_batch_id_fkey\" on table \"measurement\"\nDETAIL:  Key (id)=(B-2026-001) is referenced from table \"measurement\".\nSCHEMA NAME:  public\nTABLE NAME:  measurement\nCONSTRAINT NAME:  measurement_batch_id_fkey\nLOCATION:  ri_ReportViolation, ri_triggers.c:2797"
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "kind": "негативный",
+      "initial": "seed.sql",
+      "action": "CHECK статуса: UPDATE batch SET status='unknown' WHERE id='B-2026-001'",
+      "expected": "SQLSTATE 23514",
+      "actual": "23514",
+      "result": "PASS",
+      "trace": [
+        {
+          "sql": "UPDATE batch SET status='unknown' WHERE id='B-2026-001'",
+          "exit": 3,
+          "stdout": "",
+          "stderr": "psql:<stdin>:1: ERROR:  23514: new row for relation \"batch\" violates check constraint \"batch_check\"\nDETAIL:  Failing row contains (B-2026-001, СХП-001, 2026-10-28, P-42, SP-2026.1, unknown, null).\nSCHEMA NAME:  public\nTABLE NAME:  batch\nCONSTRAINT NAME:  batch_check\nLOCATION:  ExecConstraints, execMain.c:2067"
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "Искусственная ошибка INSERT конфликта после удаления прежних результатов",
+      "expected": "ROLLBACK восстанавливает прежние 1/1 и evaluated_at",
+      "actual": [
+        {
+          "id": "B-2026-001",
+          "status": "требует решения технолога",
+          "deviations": 1,
+          "conflicts": 1
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT status,evaluated_at FROM batch WHERE id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"status\":\"требует решения технолога\",\"evaluated_at\":\"2026-12-10T17:37:12.81359+03:00\"}]",
+          "stderr": ""
+        },
+        {
+          "sql": "CREATE FUNCTION test_fail() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected test failure'; END $$; CREATE TRIGGER test_fail BEFORE INSERT ON specification_conflict FOR EACH ROW EXECUTE FUNCTION test_fail()",
+          "exit": 0,
+          "stdout": "CREATE FUNCTION\nCREATE TRIGGER",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "Ошибка базы данных; SQLSTATE=P0001"
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT status,evaluated_at FROM batch WHERE id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"status\":\"требует решения технолога\",\"evaluated_at\":\"2026-12-10T17:37:12.81359+03:00\"}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "DROP TRIGGER test_fail ON specification_conflict; DROP FUNCTION test_fail()",
+          "exit": 0,
+          "stdout": "DROP TRIGGER\nDROP FUNCTION",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T41",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "SQL UPDATE measurement SET value=85 WHERE id='M-2'",
+      "expected": "Статус контроль, результаты удалены",
+      "actual": [
+        {
+          "id": "B-2026-001",
+          "status": "контроль",
+          "deviations": 0,
+          "conflicts": 0
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "UPDATE measurement SET value=85 WHERE id='M-2'",
+          "exit": 0,
+          "stdout": "UPDATE 1",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"контроль\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "SQL UPDATE specification_limit SET maximum=95 WHERE id='L-2'",
+      "expected": "Статус контроль, результаты удалены",
+      "actual": [
+        {
+          "id": "B-2026-001",
+          "status": "контроль",
+          "deviations": 0,
+          "conflicts": 0
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "UPDATE specification_limit SET maximum=95 WHERE id='L-2'",
+          "exit": 0,
+          "stdout": "UPDATE 1",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"контроль\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "SQL UPDATE batch SET specification_id='SP-2025.4'",
+      "expected": "Статус контроль, результаты удалены",
+      "actual": [
+        {
+          "id": "B-2026-001",
+          "status": "контроль",
+          "deviations": 0,
+          "conflicts": 0
+        }
+      ],
+      "result": "PASS",
+      "trace": [
+        {
+          "cli": [
+            "evaluate",
+            "B-2026-001"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-2026-001\",\n    \"code\": \"СХП-001\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-1\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 7.8,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:15Z\"\n    },\n    {\n      \"id\": \"M-2\",\n      \"batch_id\": \"B-2026-001\",\n      \"parameter_id\": \"temperature\",\n      \"value\": 91.0,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T07:20Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-2026-001\",\n      \"measurement_id\": \"M-2\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-2\",\n      \"distance\": 6.0\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "UPDATE batch SET specification_id='SP-2025.4' WHERE id='B-2026-001'",
+          "exit": 0,
+          "stdout": "UPDATE 1",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"контроль\",\"deviations\":0,\"conflicts\":0}]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "kind": "интеграционный",
+      "initial": "seed.sql",
+      "action": "Два одновременных evaluate одной партии",
+      "expected": "Согласованный SQL; допустим повтор операции после 40001",
+      "actual": {
+        "exit_codes": [
+          1,
+          0
+        ],
+        "consistent_SQL": [
+          {
+            "id": "B-2026-001",
+            "status": "требует решения технолога",
+            "deviations": 1,
+            "conflicts": 1
+          }
+        ]
+      },
+      "result": "PASS",
+      "trace": [
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT b.id,b.status,(SELECT count(*) FROM deviation d JOIN measurement m ON m.id=d.measurement_id WHERE m.batch_id=b.id) AS deviations,(SELECT count(*) FROM specification_conflict c JOIN measurement m ON m.id=c.measurement_id WHERE m.batch_id=b.id) AS conflicts FROM batch b WHERE b.id='B-2026-001') t",
+          "exit": 0,
+          "stdout": "[{\"id\":\"B-2026-001\",\"status\":\"требует решения технолога\",\"deviations\":1,\"conflicts\":1}]",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

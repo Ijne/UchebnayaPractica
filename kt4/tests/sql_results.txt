@@ -1,0 +1,152 @@
+     id     | specification_id |          status           | evaluated 
+------------+------------------+---------------------------+-----------
+ B-2026-001 | SP-2026.1        | требует решения технолога | t
+ B-EMPTY    | SP-2026.1        | недостаточно данных       | t
+ B-GOOD     | SP-2026.1        | соответствует             | t
+ B-MISSING  | SP-2026.1        | требует решения технолога | t
+ B-OLD      | SP-2025.4        | требует решения технолога | t
+(5 rows)
+
+   id   |  batch_id  | parameter_id |  value  | minimum | maximum |   check_result    
+--------+------------+--------------+---------+---------+---------+-------------------
+ M-1    | B-2026-001 | moisture     |  7.8000 |  5.0000 |  8.0000 | в допуске
+ M-2    | B-2026-001 | temperature  | 91.0000 | 70.0000 | 85.0000 | вне допуска
+ M-MAX  | B-GOOD     | temperature  | 85.0000 | 70.0000 | 85.0000 | в допуске
+ M-MIN  | B-GOOD     | moisture     |  5.0000 |  5.0000 |  8.0000 | в допуске
+ M-NONE | B-MISSING  | density      |  0.5000 |         |         | норматив не задан
+ M-OLD  | B-OLD      | moisture     |  7.8000 |  4.0000 |  7.0000 | вне допуска
+(6 rows)
+
+  batch_id  | measurement_id |        reason        | severity | status 
+------------+----------------+----------------------+----------+--------
+ B-2026-001 | M-2            | значение вне допуска | warning  | open
+ B-MISSING  | M-NONE         | норматив не задан    | critical | open
+ B-OLD      | M-OLD          | значение вне допуска | warning  | open
+(3 rows)
+
+  batch_id  | measurement_id | limit_id | distance 
+------------+----------------+----------+----------
+ B-2026-001 | M-2            | L-2      |   6.0000
+ B-MISSING  | M-NONE         |          |         
+ B-OLD      | M-OLD          | L-OLD-1  |   0.8000
+(3 rows)
+
+ conflict_mismatches 
+---------------------
+                   0
+(1 row)
+
+       table_name       |                        conname                        |                                                                                                  definition                                                                                                   
+------------------------+-------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ raw_material_lot       | raw_material_lot_id_check                             | CHECK ((btrim((id)::text) <> ''::text))
+ raw_material_lot       | raw_material_lot_id_not_null                          | NOT NULL id
+ raw_material_lot       | raw_material_lot_pkey                                 | PRIMARY KEY (id)
+ raw_material_lot       | raw_material_lot_received_at_not_null                 | NOT NULL received_at
+ raw_material_lot       | raw_material_lot_supplier_check                       | CHECK ((btrim((supplier)::text) <> ''::text))
+ raw_material_lot       | raw_material_lot_supplier_not_null                    | NOT NULL supplier
+ raw_material_lot       | raw_material_lot_variety_check                        | CHECK ((btrim((variety)::text) <> ''::text))
+ raw_material_lot       | raw_material_lot_variety_not_null                     | NOT NULL variety
+ employee               | employee_id_check                                     | CHECK ((btrim((id)::text) <> ''::text))
+ employee               | employee_id_not_null                                  | NOT NULL id
+ employee               | employee_name_check                                   | CHECK ((btrim((name)::text) <> ''::text))
+ employee               | employee_name_not_null                                | NOT NULL name
+ employee               | employee_pkey                                         | PRIMARY KEY (id)
+ employee               | employee_role_check                                   | CHECK (((role)::text = ANY ((ARRAY['оператор'::character varying, 'лаборант'::character varying, 'технолог'::character varying])::text[])))
+ employee               | employee_role_not_null                                | NOT NULL role
+ parameter              | parameter_id_check                                    | CHECK ((btrim((id)::text) <> ''::text))
+ parameter              | parameter_id_not_null                                 | NOT NULL id
+ parameter              | parameter_name_check                                  | CHECK ((btrim((name)::text) <> ''::text))
+ parameter              | parameter_name_key                                    | UNIQUE (name)
+ parameter              | parameter_name_not_null                               | NOT NULL name
+ parameter              | parameter_pkey                                        | PRIMARY KEY (id)
+ parameter              | parameter_unit_check                                  | CHECK ((btrim((unit)::text) <> ''::text))
+ parameter              | parameter_unit_not_null                               | NOT NULL unit
+ specification          | specification_effective_from_not_null                 | NOT NULL effective_from
+ specification          | specification_id_check                                | CHECK ((btrim((id)::text) <> ''::text))
+ specification          | specification_id_not_null                             | NOT NULL id
+ specification          | specification_pkey                                    | PRIMARY KEY (id)
+ specification          | specification_version_check                           | CHECK ((btrim((version)::text) <> ''::text))
+ specification          | specification_version_key                             | UNIQUE (version)
+ specification          | specification_version_not_null                        | NOT NULL version
+ specification_limit    | specification_limit_check                             | CHECK ((minimum <= maximum))
+ specification_limit    | specification_limit_check1                            | CHECK (((minimum > '-Infinity'::numeric) AND (maximum < 'Infinity'::numeric)))
+ specification_limit    | specification_limit_id_check                          | CHECK ((btrim((id)::text) <> ''::text))
+ specification_limit    | specification_limit_id_not_null                       | NOT NULL id
+ specification_limit    | specification_limit_maximum_not_null                  | NOT NULL maximum
+ specification_limit    | specification_limit_minimum_not_null                  | NOT NULL minimum
+ specification_limit    | specification_limit_parameter_id_fkey                 | FOREIGN KEY (parameter_id) REFERENCES parameter(id) ON DELETE RESTRICT
+ specification_limit    | specification_limit_parameter_id_not_null             | NOT NULL parameter_id
+ specification_limit    | specification_limit_pkey                              | PRIMARY KEY (id)
+ specification_limit    | specification_limit_specification_id_fkey             | FOREIGN KEY (specification_id) REFERENCES specification(id) ON DELETE RESTRICT
+ specification_limit    | specification_limit_specification_id_not_null         | NOT NULL specification_id
+ specification_limit    | specification_limit_specification_id_parameter_id_key | UNIQUE (specification_id, parameter_id)
+ batch                  | batch_check                                           | CHECK ((((status)::text = 'контроль'::text) = (evaluated_at IS NULL)))
+ batch                  | batch_code_check                                      | CHECK ((btrim((code)::text) <> ''::text))
+ batch                  | batch_code_key                                        | UNIQUE (code)
+ batch                  | batch_code_not_null                                   | NOT NULL code
+ batch                  | batch_id_check                                        | CHECK ((btrim((id)::text) <> ''::text))
+ batch                  | batch_id_not_null                                     | NOT NULL id
+ batch                  | batch_pkey                                            | PRIMARY KEY (id)
+ batch                  | batch_production_date_not_null                        | NOT NULL production_date
+ batch                  | batch_raw_material_lot_id_fkey                        | FOREIGN KEY (raw_material_lot_id) REFERENCES raw_material_lot(id) ON DELETE RESTRICT
+ batch                  | batch_raw_material_lot_id_not_null                    | NOT NULL raw_material_lot_id
+ batch                  | batch_specification_id_fkey                           | FOREIGN KEY (specification_id) REFERENCES specification(id) ON DELETE RESTRICT
+ batch                  | batch_specification_id_not_null                       | NOT NULL specification_id
+ batch                  | batch_status_check                                    | CHECK (((status)::text = ANY ((ARRAY['контроль'::character varying, 'соответствует'::character varying, 'требует решения технолога'::character varying, 'недостаточно данных'::character varying])::text[])))
+ batch                  | batch_status_not_null                                 | NOT NULL status
+ measurement            | measurement_batch_id_fkey                             | FOREIGN KEY (batch_id) REFERENCES batch(id) ON DELETE RESTRICT
+ measurement            | measurement_batch_id_not_null                         | NOT NULL batch_id
+ measurement            | measurement_batch_id_parameter_id_measured_at_key     | UNIQUE (batch_id, parameter_id, measured_at)
+ measurement            | measurement_id_check                                  | CHECK ((btrim((id)::text) <> ''::text))
+ measurement            | measurement_id_not_null                               | NOT NULL id
+ measurement            | measurement_measured_at_not_null                      | NOT NULL measured_at
+ measurement            | measurement_operator_id_fkey                          | FOREIGN KEY (operator_id) REFERENCES employee(id) ON DELETE RESTRICT
+ measurement            | measurement_operator_id_not_null                      | NOT NULL operator_id
+ measurement            | measurement_parameter_id_fkey                         | FOREIGN KEY (parameter_id) REFERENCES parameter(id) ON DELETE RESTRICT
+ measurement            | measurement_parameter_id_not_null                     | NOT NULL parameter_id
+ measurement            | measurement_pkey                                      | PRIMARY KEY (id)
+ measurement            | measurement_value_check                               | CHECK (((value > '-Infinity'::numeric) AND (value < 'Infinity'::numeric)))
+ measurement            | measurement_value_not_null                            | NOT NULL value
+ deviation              | deviation_id_not_null                                 | NOT NULL id
+ deviation              | deviation_measurement_id_fkey                         | FOREIGN KEY (measurement_id) REFERENCES measurement(id) ON DELETE CASCADE
+ deviation              | deviation_measurement_id_key                          | UNIQUE (measurement_id)
+ deviation              | deviation_measurement_id_not_null                     | NOT NULL measurement_id
+ deviation              | deviation_pkey                                        | PRIMARY KEY (id)
+ deviation              | deviation_reason_check                                | CHECK ((btrim((reason)::text) <> ''::text))
+ deviation              | deviation_reason_not_null                             | NOT NULL reason
+ deviation              | deviation_severity_check                              | CHECK (((severity)::text = ANY ((ARRAY['warning'::character varying, 'critical'::character varying])::text[])))
+ deviation              | deviation_severity_not_null                           | NOT NULL severity
+ deviation              | deviation_status_check                                | CHECK (((status)::text = ANY ((ARRAY['open'::character varying, 'resolved'::character varying])::text[])))
+ deviation              | deviation_status_not_null                             | NOT NULL status
+ specification_conflict | specification_conflict_check                          | CHECK ((((limit_id IS NULL) AND (distance IS NULL)) OR ((limit_id IS NOT NULL) AND (distance IS NOT NULL) AND (distance > (0)::numeric) AND (distance < 'Infinity'::numeric))))
+ specification_conflict | specification_conflict_limit_id_fkey                  | FOREIGN KEY (limit_id) REFERENCES specification_limit(id) ON DELETE RESTRICT
+ specification_conflict | specification_conflict_measurement_id_fkey            | FOREIGN KEY (measurement_id) REFERENCES measurement(id) ON DELETE CASCADE
+ specification_conflict | specification_conflict_measurement_id_not_null        | NOT NULL measurement_id
+ specification_conflict | specification_conflict_pkey                           | PRIMARY KEY (measurement_id)
+(85 rows)
+
+       tablename        |                       indexname                       |                                                                       indexdef                                                                       
+------------------------+-------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------
+ batch                  | batch_code_key                                        | CREATE UNIQUE INDEX batch_code_key ON public.batch USING btree (code)
+ batch                  | batch_pkey                                            | CREATE UNIQUE INDEX batch_pkey ON public.batch USING btree (id)
+ batch                  | ix_batch_raw                                          | CREATE INDEX ix_batch_raw ON public.batch USING btree (raw_material_lot_id)
+ batch                  | ix_batch_specification                                | CREATE INDEX ix_batch_specification ON public.batch USING btree (specification_id)
+ deviation              | deviation_measurement_id_key                          | CREATE UNIQUE INDEX deviation_measurement_id_key ON public.deviation USING btree (measurement_id)
+ deviation              | deviation_pkey                                        | CREATE UNIQUE INDEX deviation_pkey ON public.deviation USING btree (id)
+ employee               | employee_pkey                                         | CREATE UNIQUE INDEX employee_pkey ON public.employee USING btree (id)
+ measurement            | ix_measurement_operator                               | CREATE INDEX ix_measurement_operator ON public.measurement USING btree (operator_id)
+ measurement            | ix_measurement_parameter                              | CREATE INDEX ix_measurement_parameter ON public.measurement USING btree (parameter_id)
+ measurement            | measurement_batch_id_parameter_id_measured_at_key     | CREATE UNIQUE INDEX measurement_batch_id_parameter_id_measured_at_key ON public.measurement USING btree (batch_id, parameter_id, measured_at)
+ measurement            | measurement_pkey                                      | CREATE UNIQUE INDEX measurement_pkey ON public.measurement USING btree (id)
+ parameter              | parameter_name_key                                    | CREATE UNIQUE INDEX parameter_name_key ON public.parameter USING btree (name)
+ parameter              | parameter_pkey                                        | CREATE UNIQUE INDEX parameter_pkey ON public.parameter USING btree (id)
+ raw_material_lot       | raw_material_lot_pkey                                 | CREATE UNIQUE INDEX raw_material_lot_pkey ON public.raw_material_lot USING btree (id)
+ specification          | specification_pkey                                    | CREATE UNIQUE INDEX specification_pkey ON public.specification USING btree (id)
+ specification          | specification_version_key                             | CREATE UNIQUE INDEX specification_version_key ON public.specification USING btree (version)
+ specification_conflict | ix_conflict_limit                                     | CREATE INDEX ix_conflict_limit ON public.specification_conflict USING btree (limit_id)
+ specification_conflict | specification_conflict_pkey                           | CREATE UNIQUE INDEX specification_conflict_pkey ON public.specification_conflict USING btree (measurement_id)
+ specification_limit    | ix_limit_parameter                                    | CREATE INDEX ix_limit_parameter ON public.specification_limit USING btree (parameter_id)
+ specification_limit    | specification_limit_pkey                              | CREATE UNIQUE INDEX specification_limit_pkey ON public.specification_limit USING btree (id)
+ specification_limit    | specification_limit_specification_id_parameter_id_key | CREATE UNIQUE INDEX specification_limit_specification_id_parameter_id_key ON public.specification_limit USING btree (specification_id, parameter_id)
+(21 rows)
+
