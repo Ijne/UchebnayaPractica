@@ -1,6 +1,7 @@
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
+import java.time.DateTimeException;
 
 /** User input/output only. No SQL or algorithm implementation. */
 public final class DbCli {
@@ -14,7 +15,7 @@ public final class DbCli {
             // Do not leak credentials, connection strings or server diagnostics.
             System.err.println("Ошибка базы данных; SQLSTATE=" + error.getSQLState());
             System.exit(1);
-        } catch (IllegalArgumentException | ArithmeticException error) {
+        } catch (IllegalArgumentException | ArithmeticException | DateTimeException error) {
             System.err.println("Ошибка входных данных: " + error.getMessage());
             System.exit(2);
         }

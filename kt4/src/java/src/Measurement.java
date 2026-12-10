@@ -11,6 +11,9 @@ public final class Measurement {
 
     public Measurement(String id, String batchId, String parameterId, double value,
                        String operatorId, String measuredAt) {
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException("Значение измерения должно быть конечным");
+        }
         this.id = id;
         this.batchId = batchId;
         this.parameterId = parameterId;

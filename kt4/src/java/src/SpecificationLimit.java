@@ -5,7 +5,7 @@ public final class SpecificationLimit {
     private final double maximum;
 
     public SpecificationLimit(String id, String parameterId, double minimum, double maximum) {
-        if (minimum > maximum) {
+        if (!Double.isFinite(minimum) || !Double.isFinite(maximum) || minimum > maximum) {
             throw new IllegalArgumentException("Минимум не может превышать максимум");
         }
         this.id = id;

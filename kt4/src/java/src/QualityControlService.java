@@ -39,6 +39,7 @@ public final class QualityControlService {
     public List<SpecificationConflict> assessBatchConflicts(
             Batch batch, List<Measurement> measurements, List<Specification> specifications) {
         assertMeasurementsBelongToBatch(batch, measurements);
+        assertUniqueMeasurementIds(measurements);
         Specification specification = assignedSpecification(batch, specifications);
         List<SpecificationLimit> limits = specification == null
                 ? new ArrayList<>() : specification.getLimits();
