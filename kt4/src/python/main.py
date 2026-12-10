@@ -120,8 +120,8 @@ def form_batch_protocol(batch, measurements, deviations, conflicts):
         "measurements": measurements,
         "deviations": deviations,
         "conflicts": conflicts,
-        "status": ("недостаточно данных" if not measurements else
-                   "требует решения технолога" if deviations or conflicts else "соответствует"),
+        "status": ("требует решения технолога" if deviations or conflicts else
+                   "недостаточно данных" if not measurements else "соответствует"),
     }
 
 

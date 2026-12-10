@@ -16,8 +16,8 @@ public final class BatchProtocol {
         this.measurements = new ArrayList<>(measurements);
         this.deviations = new ArrayList<>(deviations);
         this.conflicts = new ArrayList<>(conflicts);
-        this.status = measurements.isEmpty() ? "недостаточно данных"
-                : deviations.isEmpty() && conflicts.isEmpty() ? "соответствует" : "требует решения технолога";
+        this.status = !deviations.isEmpty() || !conflicts.isEmpty() ? "требует решения технолога"
+                : measurements.isEmpty() ? "недостаточно данных" : "соответствует";
     }
 
     public String getStatus() { return status; }
