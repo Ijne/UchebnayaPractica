@@ -1,0 +1,754 @@
+{
+  "batch": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "code",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "production_date",
+        "type": "date",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "raw_material_lot_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "specification_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "status",
+        "type": "character varying(40)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "evaluated_at",
+        "type": "timestamp with time zone",
+        "not_null": false,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "batch_check",
+        "type": "c",
+        "definition": "CHECK ((((status)::text = 'контроль'::text) = (evaluated_at IS NULL)))"
+      },
+      {
+        "name": "batch_code_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((code)::text) <> ''::text))"
+      },
+      {
+        "name": "batch_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "batch_status_check",
+        "type": "c",
+        "definition": "CHECK (((status)::text = ANY ((ARRAY['контроль'::character varying, 'соответствует'::character varying, 'требует решения технолога'::character varying, 'недостаточно данных'::character varying])::text[])))"
+      },
+      {
+        "name": "batch_raw_material_lot_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (raw_material_lot_id) REFERENCES raw_material_lot(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "batch_specification_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (specification_id) REFERENCES specification(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "batch_code_not_null",
+        "type": "n",
+        "definition": "NOT NULL code"
+      },
+      {
+        "name": "batch_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "batch_production_date_not_null",
+        "type": "n",
+        "definition": "NOT NULL production_date"
+      },
+      {
+        "name": "batch_raw_material_lot_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL raw_material_lot_id"
+      },
+      {
+        "name": "batch_specification_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL specification_id"
+      },
+      {
+        "name": "batch_status_not_null",
+        "type": "n",
+        "definition": "NOT NULL status"
+      },
+      {
+        "name": "batch_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "batch_code_key",
+        "type": "u",
+        "definition": "UNIQUE (code)"
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX batch_code_key ON public.batch USING btree (code)",
+      "CREATE UNIQUE INDEX batch_pkey ON public.batch USING btree (id)",
+      "CREATE INDEX ix_batch_raw ON public.batch USING btree (raw_material_lot_id)",
+      "CREATE INDEX ix_batch_specification ON public.batch USING btree (specification_id)"
+    ]
+  },
+  "deviation": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "bigint",
+        "not_null": true,
+        "identity": "a"
+      },
+      {
+        "name": "measurement_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "reason",
+        "type": "character varying(200)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "severity",
+        "type": "character varying(10)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "status",
+        "type": "character varying(10)",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "deviation_reason_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((reason)::text) <> ''::text))"
+      },
+      {
+        "name": "deviation_severity_check",
+        "type": "c",
+        "definition": "CHECK (((severity)::text = ANY ((ARRAY['warning'::character varying, 'critical'::character varying])::text[])))"
+      },
+      {
+        "name": "deviation_status_check",
+        "type": "c",
+        "definition": "CHECK (((status)::text = ANY ((ARRAY['open'::character varying, 'resolved'::character varying])::text[])))"
+      },
+      {
+        "name": "deviation_measurement_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (measurement_id) REFERENCES measurement(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "deviation_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "deviation_measurement_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL measurement_id"
+      },
+      {
+        "name": "deviation_reason_not_null",
+        "type": "n",
+        "definition": "NOT NULL reason"
+      },
+      {
+        "name": "deviation_severity_not_null",
+        "type": "n",
+        "definition": "NOT NULL severity"
+      },
+      {
+        "name": "deviation_status_not_null",
+        "type": "n",
+        "definition": "NOT NULL status"
+      },
+      {
+        "name": "deviation_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "deviation_measurement_id_key",
+        "type": "u",
+        "definition": "UNIQUE (measurement_id)"
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX deviation_measurement_id_key ON public.deviation USING btree (measurement_id)",
+      "CREATE UNIQUE INDEX deviation_pkey ON public.deviation USING btree (id)"
+    ]
+  },
+  "employee": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "name",
+        "type": "character varying(200)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "role",
+        "type": "character varying(30)",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "employee_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "employee_name_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((name)::text) <> ''::text))"
+      },
+      {
+        "name": "employee_role_check",
+        "type": "c",
+        "definition": "CHECK (((role)::text = ANY ((ARRAY['оператор'::character varying, 'лаборант'::character varying, 'технолог'::character varying])::text[])))"
+      },
+      {
+        "name": "employee_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "employee_name_not_null",
+        "type": "n",
+        "definition": "NOT NULL name"
+      },
+      {
+        "name": "employee_role_not_null",
+        "type": "n",
+        "definition": "NOT NULL role"
+      },
+      {
+        "name": "employee_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX employee_pkey ON public.employee USING btree (id)"
+    ]
+  },
+  "measurement": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "batch_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "parameter_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "value",
+        "type": "numeric(14,4)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "operator_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "measured_at",
+        "type": "timestamp with time zone",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "measurement_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "measurement_value_check",
+        "type": "c",
+        "definition": "CHECK (((value > '-Infinity'::numeric) AND (value < 'Infinity'::numeric)))"
+      },
+      {
+        "name": "measurement_batch_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (batch_id) REFERENCES batch(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "measurement_operator_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (operator_id) REFERENCES employee(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "measurement_parameter_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (parameter_id) REFERENCES parameter(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "measurement_batch_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL batch_id"
+      },
+      {
+        "name": "measurement_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "measurement_measured_at_not_null",
+        "type": "n",
+        "definition": "NOT NULL measured_at"
+      },
+      {
+        "name": "measurement_operator_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL operator_id"
+      },
+      {
+        "name": "measurement_parameter_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL parameter_id"
+      },
+      {
+        "name": "measurement_value_not_null",
+        "type": "n",
+        "definition": "NOT NULL value"
+      },
+      {
+        "name": "measurement_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "measurement_batch_id_parameter_id_measured_at_key",
+        "type": "u",
+        "definition": "UNIQUE (batch_id, parameter_id, measured_at)"
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX ix_measurement_operator ON public.measurement USING btree (operator_id)",
+      "CREATE INDEX ix_measurement_parameter ON public.measurement USING btree (parameter_id)",
+      "CREATE UNIQUE INDEX measurement_batch_id_parameter_id_measured_at_key ON public.measurement USING btree (batch_id, parameter_id, measured_at)",
+      "CREATE UNIQUE INDEX measurement_pkey ON public.measurement USING btree (id)"
+    ]
+  },
+  "parameter": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "name",
+        "type": "character varying(200)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "unit",
+        "type": "character varying(30)",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "parameter_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "parameter_name_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((name)::text) <> ''::text))"
+      },
+      {
+        "name": "parameter_unit_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((unit)::text) <> ''::text))"
+      },
+      {
+        "name": "parameter_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "parameter_name_not_null",
+        "type": "n",
+        "definition": "NOT NULL name"
+      },
+      {
+        "name": "parameter_unit_not_null",
+        "type": "n",
+        "definition": "NOT NULL unit"
+      },
+      {
+        "name": "parameter_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "parameter_name_key",
+        "type": "u",
+        "definition": "UNIQUE (name)"
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX parameter_name_key ON public.parameter USING btree (name)",
+      "CREATE UNIQUE INDEX parameter_pkey ON public.parameter USING btree (id)"
+    ]
+  },
+  "raw_material_lot": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "supplier",
+        "type": "character varying(200)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "variety",
+        "type": "character varying(100)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "received_at",
+        "type": "date",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "raw_material_lot_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "raw_material_lot_supplier_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((supplier)::text) <> ''::text))"
+      },
+      {
+        "name": "raw_material_lot_variety_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((variety)::text) <> ''::text))"
+      },
+      {
+        "name": "raw_material_lot_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "raw_material_lot_received_at_not_null",
+        "type": "n",
+        "definition": "NOT NULL received_at"
+      },
+      {
+        "name": "raw_material_lot_supplier_not_null",
+        "type": "n",
+        "definition": "NOT NULL supplier"
+      },
+      {
+        "name": "raw_material_lot_variety_not_null",
+        "type": "n",
+        "definition": "NOT NULL variety"
+      },
+      {
+        "name": "raw_material_lot_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX raw_material_lot_pkey ON public.raw_material_lot USING btree (id)"
+    ]
+  },
+  "specification": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "version",
+        "type": "character varying(40)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "effective_from",
+        "type": "date",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "specification_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "specification_version_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((version)::text) <> ''::text))"
+      },
+      {
+        "name": "specification_effective_from_not_null",
+        "type": "n",
+        "definition": "NOT NULL effective_from"
+      },
+      {
+        "name": "specification_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "specification_version_not_null",
+        "type": "n",
+        "definition": "NOT NULL version"
+      },
+      {
+        "name": "specification_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "specification_version_key",
+        "type": "u",
+        "definition": "UNIQUE (version)"
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX specification_pkey ON public.specification USING btree (id)",
+      "CREATE UNIQUE INDEX specification_version_key ON public.specification USING btree (version)"
+    ]
+  },
+  "specification_conflict": {
+    "columns": [
+      {
+        "name": "measurement_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "limit_id",
+        "type": "character varying(64)",
+        "not_null": false,
+        "identity": ""
+      },
+      {
+        "name": "distance",
+        "type": "numeric(15,4)",
+        "not_null": false,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "specification_conflict_check",
+        "type": "c",
+        "definition": "CHECK ((((limit_id IS NULL) AND (distance IS NULL)) OR ((limit_id IS NOT NULL) AND (distance IS NOT NULL) AND (distance > (0)::numeric) AND (distance < 'Infinity'::numeric))))"
+      },
+      {
+        "name": "specification_conflict_limit_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (limit_id) REFERENCES specification_limit(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "specification_conflict_measurement_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (measurement_id) REFERENCES measurement(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "specification_conflict_measurement_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL measurement_id"
+      },
+      {
+        "name": "specification_conflict_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (measurement_id)"
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX ix_conflict_limit ON public.specification_conflict USING btree (limit_id)",
+      "CREATE UNIQUE INDEX specification_conflict_pkey ON public.specification_conflict USING btree (measurement_id)"
+    ]
+  },
+  "specification_limit": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "specification_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "parameter_id",
+        "type": "character varying(64)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "minimum",
+        "type": "numeric(14,4)",
+        "not_null": true,
+        "identity": ""
+      },
+      {
+        "name": "maximum",
+        "type": "numeric(14,4)",
+        "not_null": true,
+        "identity": ""
+      }
+    ],
+    "constraints": [
+      {
+        "name": "specification_limit_check",
+        "type": "c",
+        "definition": "CHECK ((minimum <= maximum))"
+      },
+      {
+        "name": "specification_limit_check1",
+        "type": "c",
+        "definition": "CHECK (((minimum > '-Infinity'::numeric) AND (maximum < 'Infinity'::numeric)))"
+      },
+      {
+        "name": "specification_limit_id_check",
+        "type": "c",
+        "definition": "CHECK ((btrim((id)::text) <> ''::text))"
+      },
+      {
+        "name": "specification_limit_parameter_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (parameter_id) REFERENCES parameter(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "specification_limit_specification_id_fkey",
+        "type": "f",
+        "definition": "FOREIGN KEY (specification_id) REFERENCES specification(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "specification_limit_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "specification_limit_maximum_not_null",
+        "type": "n",
+        "definition": "NOT NULL maximum"
+      },
+      {
+        "name": "specification_limit_minimum_not_null",
+        "type": "n",
+        "definition": "NOT NULL minimum"
+      },
+      {
+        "name": "specification_limit_parameter_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL parameter_id"
+      },
+      {
+        "name": "specification_limit_specification_id_not_null",
+        "type": "n",
+        "definition": "NOT NULL specification_id"
+      },
+      {
+        "name": "specification_limit_pkey",
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "specification_limit_specification_id_parameter_id_key",
+        "type": "u",
+        "definition": "UNIQUE (specification_id, parameter_id)"
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX ix_limit_parameter ON public.specification_limit USING btree (parameter_id)",
+      "CREATE UNIQUE INDEX specification_limit_pkey ON public.specification_limit USING btree (id)",
+      "CREATE UNIQUE INDEX specification_limit_specification_id_parameter_id_key ON public.specification_limit USING btree (specification_id, parameter_id)"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "real_test_run": "2026-12-10T17:56:14.279742+03:00",
+  "test_result": "50/50 PASS",
+  "clean_archive_test_run": "2026-12-10T18:01:01.355497+03:00",
+  "clean_archive_result": "50/50 PASS",
+  "build": "javac --release 11 -Xlint:all -Werror; build.ps1 -Clean PASS",
+  "report_pages": 53,
+  "report_sha256": "d50947f2e135218bb4307135581f2751f48a5da657aad4d4798ea2557aaac636",
+  "report_render": "Microsoft Word PDF export; all page contents visually reviewed",
+  "ooxml_preservation": [
+    "[Content_Types].xml",
+    "word/document.xml",
+    "word/_rels/document.xml.rels"
+  ],
+  "db": "PostgreSQL 18.0, isolated test databases; no existing user databases changed",
+  "limitations": [
+    "CLI without user authorization/audit",
+    "domain algorithms retain double; decimal SQL storage is exact",
+    "measurement completeness beyond empty batch not specified",
+    "old Git dates retained; no history rewrite",
+    "first JDBC download requires network; tests require CREATEDB"
+  ]
+}

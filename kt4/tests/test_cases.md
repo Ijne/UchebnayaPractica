@@ -1,6 +1,6 @@
 # Протокол тестирования КТ4
 
-Реальный прогон: 2026-12-10T17:38:39.387797+03:00. Результат: 50/50 PASS.
+Реальный прогон: 2026-12-10T17:56:14.279742+03:00. Результат: 50/50 PASS.
 
 Команда из корня архива: `python tests/run_tests.py`. Настройка JDK, PostgreSQL и JDBC — в `src/java/README.md`.
 Каждый сценарий T07–T44 начинается с TRUNCATE и seed.sql в новой базе kt4_test_<uuid>, созданной только этим запуском.
@@ -53,10 +53,10 @@ D1–D5 и исходные неудачные прогоны — defects.md, ba
 | T41 | интеграционный | seed.sql; SQL UPDATE measurement SET value=85 WHERE id='M-2' | Статус контроль, результаты удалены | [{"id": "B-2026-001", "status": "контроль", "deviations": 0, "conflicts": 0}] | PASS |
 | T42 | интеграционный | seed.sql; SQL UPDATE specification_limit SET maximum=95 WHERE id='L-2' | Статус контроль, результаты удалены | [{"id": "B-2026-001", "status": "контроль", "deviations": 0, "conflicts": 0}] | PASS |
 | T43 | интеграционный | seed.sql; SQL UPDATE batch SET specification_id='SP-2025.4' | Статус контроль, результаты удалены | [{"id": "B-2026-001", "status": "контроль", "deviations": 0, "conflicts": 0}] | PASS |
-| T44 | интеграционный | seed.sql; Два одновременных evaluate одной партии | Согласованный SQL; допустим повтор операции после 40001 | {"exit_codes": [1, 0], "consistent_SQL": [{"id": "B-2026-001", "status": "требует решения технолога", "deviations": 1, "conflicts": 1}]} | PASS |
+| T44 | интеграционный | seed.sql; Два одновременных evaluate одной партии | Согласованный SQL; допустим повтор операции после 40001 | {"exit_codes": [0, 1], "consistent_SQL": [{"id": "B-2026-001", "status": "требует решения технолога", "deviations": 1, "conflicts": 1}]} | PASS |
 | T45 | негативный | seed.sql; validate отсутствующей партии | Отказ; состояние БД прежнее | {"error": "Ошибка входных данных: Партия не найдена: NO-BATCH", "unchanged": [{"id": "B-2026-001", "status": "требует решения технолога", "deviations": 1, "conflicts": 1}]} | PASS |
 | T46 | негативный | seed.sql; conflicts отсутствующей партии | Отказ; состояние БД прежнее | {"error": "Ошибка входных данных: Партия не найдена: NO-BATCH", "unchanged": [{"id": "B-2026-001", "status": "требует решения технолога", "deviations": 1, "conflicts": 1}]} | PASS |
 | T47 | негативный | seed.sql; protocol отсутствующей партии | Отказ; состояние БД прежнее | {"error": "Ошибка входных данных: Партия не найдена: NO-BATCH", "unchanged": [{"id": "B-2026-001", "status": "требует решения технолога", "deviations": 1, "conflicts": 1}]} | PASS |
 | T48 | граничный | seed.sql; protocol B-EMPTY до проверки | контроль, пустые измерения и результаты | "контроль" | PASS |
 | T49 | граничный | seed.sql; add B-EMPTY: 8.0001 на 0.0001 выше максимума | Один конфликт, distance в SQL 0.0001 | [{"distance": 0.0001}] | PASS |
-| T50 | граничный | seed.sql; add B-EMPTY: 4.9999 на 0.0001 ниже минимума | Один конфликт, distance в SQL 0.0001 | [{"distance": 0.0001}] | PASS |
+| T50 | граничный | seed.sql; 4.9999 ниже минимума; затем противоположные пределы numeric(14,4) | distance=0.0001; затем 19999999999.9998 без переполнения | {"lower_boundary": [{"distance": 0.0001}], "extreme_distance": [{"distance": 19999999999.9998}]} | PASS |

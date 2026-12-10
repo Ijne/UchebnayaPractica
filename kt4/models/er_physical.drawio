@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram name="PostgreSQL physical model" id="physical">
+    <mxGraphModel dx="2460" dy="2270" grid="1" page="1" pageWidth="2460" pageHeight="2270">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="batch" parent="1" vertex="1" value="batch&#10;&#10;id varchar(64) PK,NN&#10;code varchar(64) NN&#10;production_date date NN&#10;raw_material_lot_id varchar(64) FK,NN&#10;specification_id varchar(64) FK,NN&#10;status varchar(40) NN&#10;evaluated_at timestamptz &#10;&#10;UQ: code&#10;CHECK: 4 допустимых статуса&#10;CHECK: контроль &lt;=&gt; evaluated_at IS NULL&#10;CHECK: id/code непустые" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="860" y="825" width="740" height="474" as="geometry" />
+        </mxCell>
+        <mxCell id="deviation" parent="1" vertex="1" value="deviation&#10;&#10;id bigint PK,NN,IDENTITY&#10;measurement_id varchar(64) FK,NN&#10;reason varchar(200) NN&#10;severity varchar(10) NN&#10;status varchar(10) NN&#10;&#10;UQ: measurement_id&#10;CHECK: severity IN (warning,critical)&#10;CHECK: status IN (open,resolved)&#10;CHECK: reason непустая" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="860" y="1570" width="740" height="402" as="geometry" />
+        </mxCell>
+        <mxCell id="employee" parent="1" vertex="1" value="employee&#10;&#10;id varchar(64) PK,NN&#10;name varchar(200) NN&#10;role varchar(30) NN&#10;&#10;CHECK: role IN (оператор,лаборант,технолог)&#10;CHECK: id/name непустые" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="1660" y="1570" width="740" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="measurement" parent="1" vertex="1" value="measurement&#10;&#10;id varchar(64) PK,NN&#10;batch_id varchar(64) FK,NN&#10;parameter_id varchar(64) FK,NN&#10;value numeric(14,4) NN&#10;operator_id varchar(64) FK,NN&#10;measured_at timestamptz NN&#10;&#10;UQ: (batch_id, parameter_id, measured_at)&#10;CHECK: value конечное; id непустой" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="1660" y="825" width="740" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="parameter" parent="1" vertex="1" value="parameter&#10;&#10;id varchar(64) PK,NN&#10;name varchar(200) NN&#10;unit varchar(30) NN&#10;&#10;UQ: name&#10;CHECK: id/name/unit непустые" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="1660" y="140" width="740" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="raw_material_lot" parent="1" vertex="1" value="raw_material_lot&#10;&#10;id varchar(64) PK,NN&#10;supplier varchar(200) NN&#10;variety varchar(100) NN&#10;received_at date NN&#10;&#10;CHECK: id/supplier/variety непустые" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="60" y="825" width="740" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="specification" parent="1" vertex="1" value="specification&#10;&#10;id varchar(64) PK,NN&#10;version varchar(40) NN&#10;effective_from date NN&#10;&#10;UQ: version&#10;CHECK: id/version непустые" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="60" y="140" width="740" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="specification_conflict" parent="1" vertex="1" value="specification_conflict&#10;&#10;measurement_id varchar(64) FK,PK,NN&#10;limit_id varchar(64) FK&#10;distance numeric(15,4) &#10;&#10;CHECK: limit_id/distance оба NULL&#10;  или оба заданы, 0 &lt; distance &lt; Infinity" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="60" y="1570" width="740" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="specification_limit" parent="1" vertex="1" value="specification_limit&#10;&#10;id varchar(64) PK,NN&#10;specification_id varchar(64) FK,NN&#10;parameter_id varchar(64) FK,NN&#10;minimum numeric(14,4) NN&#10;maximum numeric(14,4) NN&#10;&#10;UQ: (specification_id, parameter_id)&#10;CHECK: minimum &lt;= maximum&#10;CHECK: обе границы конечные&#10;CHECK: id непустой" style="whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontFamily=Consolas;fontSize=24;fillColor=#ffffff;strokeColor=#333333;">
+          <mxGeometry x="860" y="140" width="740" height="402" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="specification" target="specification_limit" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="parameter" target="specification_limit" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="raw_material_lot" target="batch" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="specification" target="batch" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="batch" target="measurement" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="parameter" target="measurement" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="employee" target="measurement" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="measurement" target="deviation" value="1 : 0..1; CASCADE; 0..1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="measurement" target="specification_conflict" value="1 : 0..1; CASCADE; 0..1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="specification_limit" target="specification_conflict" value="1 : 0..N; RESTRICT" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="PostgreSQL 18 — физическая модель КТ4. PK / FK / NN / UQ. Все FK RESTRICT, результаты CASCADE." style="text;whiteSpace=wrap;fontSize=28;align=left;">
+          <mxGeometry x="60" y="15" width="2320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" vertex="1" value="Полные CHECK, типы и индексы: schema.sql и er_physical.json. Связь 1:0..1 для результатов; остальные 1:0..N." style="text;whiteSpace=wrap;fontSize=28;align=left;">
+          <mxGeometry x="60" y="2190" width="2320" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

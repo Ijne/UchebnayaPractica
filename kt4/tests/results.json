@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "time": "2026-12-10T17:38:39.387797+03:00",
-    "database": "kt4_test_5a1e4f80ff2d",
+    "time": "2026-12-10T17:56:14.279742+03:00",
+    "database": "kt4_test_d6a95baebdd4",
     "jdk": "openjdk version \"11.0.30\" 2026-01-20 LTS\nOpenJDK Runtime Environment Microsoft-13096984 (build 11.0.30+7-LTS)\nOpenJDK 64-Bit Server VM Microsoft-13096984 (build 11.0.30+7-LTS, mixed mode, sharing)",
     "postgresql": "PostgreSQL 18.0 on x86_64-windows, compiled by msvc-19.44.35217, 64-bit",
     "jdbc_sha256": "9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881",
@@ -95,7 +95,7 @@
       "initial": "чистая сборка / файлы КТ3",
       "action": "Python unittest discover и test_main.py",
       "expected": "Все тесты проходят",
-      "actual": "test_duplicate (test_kt4.EdgeTests.test_duplicate) ... ok\ntest_empty (test_kt4.EdgeTests.test_empty) ... ok\ntest_nan_limit (test_kt4.EdgeTests.test_nan_limit) ... ok\ntest_nan_measurement (test_kt4.EdgeTests.test_nan_measurement) ... ok\ntest_duplicate_limit_parameters_are_rejected (test_review.ReviewTest.test_duplicate_limit_parameters_are_rejected) ... ok\ntest_foreign_measurement_is_rejected_by_each_operation (test_review.ReviewTest.test_foreign_measurement_is_rejected_by_each_operation) ... ok\ntest_protocol_status_accounts_for_conflicts (test_review.ReviewTest.test_protocol_status_accounts_for_conflicts) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\nВсе проверки Python пройдены\n",
+      "actual": "test_duplicate (test_kt4.EdgeTests.test_duplicate) ... ok\ntest_empty (test_kt4.EdgeTests.test_empty) ... ok\ntest_nan_limit (test_kt4.EdgeTests.test_nan_limit) ... ok\ntest_nan_measurement (test_kt4.EdgeTests.test_nan_measurement) ... ok\ntest_duplicate_limit_parameters_are_rejected (test_review.ReviewTest.test_duplicate_limit_parameters_are_rejected) ... ok\ntest_foreign_measurement_is_rejected_by_each_operation (test_review.ReviewTest.test_foreign_measurement_is_rejected_by_each_operation) ... ok\ntest_protocol_status_accounts_for_conflicts (test_review.ReviewTest.test_protocol_status_accounts_for_conflicts) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\nВсе проверки Python пройдены\n",
       "result": "PASS",
       "trace": []
     },
@@ -1690,7 +1690,7 @@
         {
           "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT status,evaluated_at FROM batch WHERE id='B-2026-001') t",
           "exit": 0,
-          "stdout": "[{\"status\":\"требует решения технолога\",\"evaluated_at\":\"2026-12-10T17:38:27.482526+03:00\"}]",
+          "stdout": "[{\"status\":\"требует решения технолога\",\"evaluated_at\":\"2026-12-10T17:56:01.520558+03:00\"}]",
           "stderr": ""
         },
         {
@@ -1711,7 +1711,7 @@
         {
           "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT status,evaluated_at FROM batch WHERE id='B-2026-001') t",
           "exit": 0,
-          "stdout": "[{\"status\":\"требует решения технолога\",\"evaluated_at\":\"2026-12-10T17:38:27.482526+03:00\"}]",
+          "stdout": "[{\"status\":\"требует решения технолога\",\"evaluated_at\":\"2026-12-10T17:56:01.520558+03:00\"}]",
           "stderr": ""
         },
         {
@@ -1853,8 +1853,8 @@
       "expected": "Согласованный SQL; допустим повтор операции после 40001",
       "actual": {
         "exit_codes": [
-          1,
-          0
+          0,
+          1
         ],
         "consistent_SQL": [
           {
@@ -2138,13 +2138,20 @@
       "id": "T50",
       "kind": "граничный",
       "initial": "seed.sql",
-      "action": "add B-EMPTY: 4.9999 на 0.0001 ниже минимума",
-      "expected": "Один конфликт, distance в SQL 0.0001",
-      "actual": [
-        {
-          "distance": 0.0001
-        }
-      ],
+      "action": "4.9999 ниже минимума; затем противоположные пределы numeric(14,4)",
+      "expected": "distance=0.0001; затем 19999999999.9998 без переполнения",
+      "actual": {
+        "lower_boundary": [
+          {
+            "distance": 0.0001
+          }
+        ],
+        "extreme_distance": [
+          {
+            "distance": 19999999999.9998
+          }
+        ]
+      },
       "result": "PASS",
       "trace": [
         {
@@ -2192,6 +2199,38 @@
           "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT distance FROM specification_conflict WHERE measurement_id='M-SMALL') t",
           "exit": 0,
           "stdout": "[{\"distance\":0.0001}]",
+          "stderr": ""
+        },
+        {
+          "sql": "UPDATE specification_limit SET minimum=-9999999999.9999,maximum=-9999999999.9999 WHERE id='L-1'",
+          "exit": 0,
+          "stdout": "UPDATE 1",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "update",
+            "B-EMPTY",
+            "M-SMALL",
+            "9999999999.9999"
+          ],
+          "exit": 0,
+          "stdout": "\"измерение изменено\"",
+          "stderr": ""
+        },
+        {
+          "cli": [
+            "evaluate",
+            "B-EMPTY"
+          ],
+          "exit": 0,
+          "stdout": "{\n  \"batch\": {\n    \"id\": \"B-EMPTY\",\n    \"code\": \"СХП-003\",\n    \"date\": \"2026-10-28\",\n    \"raw_material_lot_id\": \"P-42\",\n    \"specification_id\": \"SP-2026.1\",\n    \"status\": \"требует решения технолога\"\n  },\n  \"measurements\": [\n    {\n      \"id\": \"M-SMALL\",\n      \"batch_id\": \"B-EMPTY\",\n      \"parameter_id\": \"moisture\",\n      \"value\": 9.9999999999999E9,\n      \"operator_id\": \"U-1\",\n      \"measured_at\": \"2026-10-28T08:00Z\"\n    }\n  ],\n  \"deviations\": [\n    {\n      \"batch_id\": \"B-EMPTY\",\n      \"measurement_id\": \"M-SMALL\",\n      \"reason\": \"значение вне допуска\",\n      \"severity\": \"warning\"\n    }\n  ],\n  \"conflicts\": [\n    {\n      \"batch_id\": \"B-EMPTY\",\n      \"measurement_id\": \"M-SMALL\",\n      \"specification_id\": \"SP-2026.1\",\n      \"limit_id\": \"L-1\",\n      \"distance\": 1.99999999999998E10\n    }\n  ],\n  \"status\": \"требует решения технолога\"\n}",
+          "stderr": ""
+        },
+        {
+          "sql": "SELECT coalesce(json_agg(t),'[]'::json) FROM (SELECT distance FROM specification_conflict WHERE measurement_id='M-SMALL') t",
+          "exit": 0,
+          "stdout": "[{\"distance\":19999999999.9998}]",
           "stderr": ""
         }
       ]

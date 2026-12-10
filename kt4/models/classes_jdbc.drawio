@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="JDBC classes" id="jdbc">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n0" parent="1" vertex="1" value="DbCli&#10;&#10;+ main(args: String[]): void&#10;- run(args): Object" style="whiteSpace=wrap;align=left;verticalAlign=top;fontSize=24;spacing=12;">
+          <mxGeometry x="50" y="130" width="480" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" vertex="1" value="DbQualityService&#10;&#10;+ evaluate(id): Map&#10;+ validate(id): List&#10;+ conflicts(id): List&#10;+ protocol(id): Map&#10;+ add/update/delete(...): void&#10;- transaction(id, Work): T" style="whiteSpace=wrap;align=left;verticalAlign=top;fontSize=24;spacing=12;">
+          <mxGeometry x="640" y="130" width="580" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" vertex="1" value="JdbcQualityRepository&#10;&#10;- connection: Connection&#10;+ lockBatch(id): void&#10;+ load(id): InputData&#10;+ saveResults(...): void&#10;+ protocol(id): Map&#10;+ add/update/deleteMeasurement(...)" style="whiteSpace=wrap;align=left;verticalAlign=top;fontSize=24;spacing=12;">
+          <mxGeometry x="640" y="620" width="720" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" vertex="1" value="QualityControlService (КТ3)&#10;&#10;+ validateMeasurements(...): List&lt;Deviation&gt;&#10;+ assessBatchConflicts(...): List&lt;SpecificationConflict&gt;&#10;+ formBatchProtocol(...): BatchProtocol" style="whiteSpace=wrap;align=left;verticalAlign=top;fontSize=24;spacing=12;">
+          <mxGeometry x="50" y="620" width="540" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" vertex="1" value="DbConfig&#10;&#10;+ open(): Connection&#10;- required(key): String" style="whiteSpace=wrap;align=left;verticalAlign=top;fontSize=24;spacing=12;">
+          <mxGeometry x="1440" y="130" width="410" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="n0" target="n1" value="uses" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;dashed=1;fontSize=20;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="n1" target="n2" value="uses" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;dashed=1;fontSize=20;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="n1" target="n3" value="uses" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;dashed=1;fontSize=20;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="n1" target="n4" value="uses" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;dashed=1;fontSize=20;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="n2" target="n4" value="uses" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;dashed=1;fontSize=20;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
