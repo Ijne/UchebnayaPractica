@@ -1,0 +1,29 @@
+{
+  "baseline_commit": "0c3bb4d",
+  "java": [
+    {
+      "test": "empty",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: Пустая партия признана соответствующей\n\tat AlgorithmEdgeTest.check(AlgorithmEdgeTest.java:33)\n\tat AlgorithmEdgeTest.main(AlgorithmEdgeTest.java:17)\n"
+    },
+    {
+      "test": "nan-measurement",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: Ожидался отказ некорректным данным\n\tat AlgorithmEdgeTest.rejects(AlgorithmEdgeTest.java:31)\n\tat AlgorithmEdgeTest.main(AlgorithmEdgeTest.java:21)\n"
+    },
+    {
+      "test": "nan-limit",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: Ожидался отказ некорректным данным\n\tat AlgorithmEdgeTest.rejects(AlgorithmEdgeTest.java:31)\n\tat AlgorithmEdgeTest.main(AlgorithmEdgeTest.java:22)\n"
+    },
+    {
+      "test": "duplicate-conflicts",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Exception in thread \"main\" java.lang.AssertionError: Ожидался отказ некорректным данным\n\tat AlgorithmEdgeTest.rejects(AlgorithmEdgeTest.java:31)\n\tat AlgorithmEdgeTest.main(AlgorithmEdgeTest.java:24)\n"
+    }
+  ]
+}
